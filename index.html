@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TennisGrowth V81 Stable Voice + Refined Decisions</title>
+<style>
+:root{--bg:#061522;--panel:#0a1d2c;--line:#28495e;--text:#f6f8fa;--muted:#a9bdc9;--lime:#d6ff18;--blue:#1f86d7;--green:#2cb36f;--amber:#ffb800;--purple:#9d55d7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#061522,#071a28);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:#061522;border-right:1px solid #17364a;padding:22px 16px;position:sticky;top:0;height:100vh}
+.logo{font-weight:950;font-size:24px;line-height:.95}.logo span{color:var(--lime)}.strap{font-size:10px;color:#d5dde2;margin:12px 0 26px}.nav button{width:100%;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;color:#eaf0f3;margin:3px 0}.nav button.active{background:#1b3028;border-left:3px solid var(--lime);color:var(--lime)}
+.main{padding:24px;max-width:1200px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.muted{color:var(--muted)}.hero,.card{background:#081c2b;border:1px solid #24465b;border-radius:15px}.hero{padding:22px;margin-bottom:16px;background:linear-gradient(135deg,#0a2a42,#081827)}.hero h1{font-size:30px;margin:5px 0 8px}.hero p{max-width:830px;line-height:1.55}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.1em;color:#9ab0bd}.card{padding:18px;margin-bottom:14px}
+.rolegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.rolebtn{border:1px solid #31566b;background:#0b2233;color:white;border-radius:12px;padding:14px;text-align:left;cursor:pointer;min-height:118px}.rolebtn.active{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset;background:#142b31}.rolebtn strong{display:block;margin-bottom:6px}.rolebtn span{font-size:11px;color:#adc0ca;line-height:1.4}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:4px}label{display:block;font-size:12px;font-weight:900;margin-bottom:5px}input,select,textarea{width:100%;background:#061725;color:white;border:1px solid #45677a;border-radius:9px;padding:10px}textarea{min-height:100px;resize:vertical}.hint{font-size:11px;color:#9eb3bf;margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn,.mic{border:0;border-radius:9px;padding:10px 13px;font-weight:900;cursor:pointer}.primary{background:var(--lime);color:#061522}.secondary{background:#153247;color:white;border:1px solid #355b70}.mic{background:#12344b;color:white;border:1px solid #52768a}.mic.live{background:#95ad00;color:#071522}.status{font-size:11px;color:#a8bac5;margin-top:7px}
+.stepbar{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.step{padding:7px 10px;border-radius:999px;background:#10283a;border:1px solid #31566b;color:#91a9b7;font-size:11px;font-weight:900}.step.on{background:var(--lime);color:#061522;border-color:var(--lime)}
+.hidden{display:none!important}.opps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.opp{background:#0a1d2c;border:1px solid #294d63;border-radius:14px;padding:16px}.opp.high{border-top:4px solid var(--lime)}.opp.med{border-top:4px solid var(--blue)}.opp.low{border-top:4px solid var(--purple)}.rank{font-size:11px;font-weight:900;color:#a9bdc9}.opp h3{margin:5px 0 7px}.metric{font-size:22px;font-weight:950;color:var(--lime)}.calc{background:#0b2334;border:1px solid #2c5067;border-radius:10px;padding:12px;margin-top:10px}.calc strong{color:var(--lime)}.warning{border-left:5px solid var(--amber);background:#2d2813;color:#f0dc99;border-radius:12px;padding:12px}
+.rolehead{display:flex;justify-content:space-between;gap:12px;align-items:center}.badge{display:inline-block;padding:5px 8px;border-radius:999px;background:#153247;font-size:11px;font-weight:900}
+@media(max-width:1000px){.rolegrid{grid-template-columns:repeat(2,1fr)}.fields,.opps{grid-template-columns:1fr}}@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:14px}.rolegrid{grid-template-columns:1fr}}
+
+.detailGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.detailHero{background:linear-gradient(135deg,#0b2b42,#081827);border:1px solid #2a4f65;border-radius:15px;padding:20px;margin-bottom:14px}
+.detailHero h2{margin:6px 0 6px;font-size:28px}.detailMetric{font-size:30px;font-weight:950;color:var(--lime)}
+.detailBox{background:#0a1d2c;border:1px solid #294d63;border-radius:14px;padding:16px;margin-bottom:14px}
+.detailBox h3{margin:0 0 8px}.questionList{display:grid;gap:8px}
+.qrow{padding:10px;border:1px solid #2e5267;border-radius:10px;background:#0b2233}
+.qrow label{font-size:12px}.detailActions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.detailGrid{grid-template-columns:1fr}}
+
+
+.planHero{background:linear-gradient(135deg,#0b2b42,#081827);border:1px solid #2a4f65;border-radius:15px;padding:20px;margin-bottom:14px}
+.planGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.planItem{background:#0a1d2c;border:1px solid #294d63;border-radius:14px;padding:16px;margin-bottom:12px}
+.planItem h3{margin:0 0 6px}.planMeta{font-size:11px;color:#a9bdc9;margin-bottom:10px}
+.planStatus{display:inline-block;padding:5px 8px;border-radius:999px;background:#4b3810;color:#ffd46a;font-size:11px;font-weight:900}
+.planStatus.inprogress{background:#123b55;color:#85cfff}.planStatus.done{background:#0b3a28;color:#78d69e}
+.answerBlock{background:#0b2233;border:1px solid #2e5267;border-radius:10px;padding:10px;margin:8px 0}
+.targetRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:900px){.planGrid,.targetRow{grid-template-columns:1fr}}
+
+
+.fieldHelp{margin:5px 0 8px;padding:7px 9px;border-left:3px solid var(--lime);background:#0b2233;border-radius:0 7px 7px 0;color:#c7d5dd;font-size:11px;line-height:1.45}
+.fieldHelp strong{color:#fff}.fieldHelp .asterisk{color:var(--lime);font-weight:950;margin-right:3px}
+
+
+.execSummary{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}
+.summaryHero{background:linear-gradient(135deg,#0b2d45,#0a1b2a);border:1px solid #2a5066;border-radius:15px;padding:18px}
+.summaryHero h2{margin:4px 0 8px}.summaryHero .big{font-size:28px;font-weight:950;color:var(--lime)}
+.summarySide{background:#0a1d2c;border:1px solid #294d63;border-radius:15px;padding:18px}
+.priorityBar{height:10px;background:#10283a;border-radius:999px;overflow:hidden;margin:8px 0}.priorityFill{height:100%;background:var(--lime);border-radius:999px}
+.visualRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.visualStat{background:#0b2233;border:1px solid #2a4c61;border-radius:11px;padding:12px}
+.visualStat strong{display:block;font-size:20px;color:#fff}.visualStat span{font-size:11px;color:#a9bdc9}
+.reasonBox{margin-top:7px;padding:8px 10px;border-left:3px solid var(--blue);background:#0b2233;border-radius:0 8px 8px 0;color:#c6d5dd;font-size:11px}
+.changedBox{background:#10283a;border:1px solid #31556b;border-radius:12px;padding:14px;margin-top:12px}
+.changedBox h4{margin:0 0 7px;color:var(--lime)}
+.refinedPlan{background:#0b2233;border:1px solid #2e5267;border-radius:12px;padding:14px;margin-top:12px}
+.refinedPlan h4{margin:0 0 7px}
+.planFramework{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frameworkItem{background:#0b2233;border:1px solid #2d5065;border-radius:10px;padding:12px}
+.frameworkItem strong{display:block;color:var(--lime);margin-bottom:5px}
+.confidence{display:inline-block;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:900}
+.conf-high{background:#0b3a28;color:#78d69e}.conf-med{background:#4b3810;color:#ffd46a}.conf-low{background:#4b1f1f;color:#ff9a9a}
+.progressStrip{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.progressNode{padding:6px 8px;border-radius:999px;background:#10283a;color:#8fa7b5;font-size:10px;font-weight:900;border:1px solid #2b4e62}
+.progressNode.active{background:var(--lime);color:#061522;border-color:var(--lime)}
+@media(max-width:900px){.execSummary,.planFramework,.visualRow{grid-template-columns:1fr}}
+
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="logo">TENNIS<br>GROWTH<span>OS</span></div><div class="strap">STRATEGY. PEOPLE. PERFORMANCE.</div>
+<nav class="nav">
+<button>⌂ &nbsp; Home</button>
+<button>? &nbsp; Solve a Problem</button>
+<button class="active">◎ &nbsp; Find Opportunities</button>
+<button>▣ &nbsp; Review My Business</button>
+<button>☑ &nbsp; Build My Plan</button>
+<button>↗ &nbsp; My Progress</button>
+</nav>
+</aside>
+
+<main class="main">
+<div class="top"><div><h2 style="margin:0">Find Opportunities</h2><div class="muted">Adaptive Opportunity Radar V15</div></div><button class="btn secondary" onclick="location.reload()">Start again</button></div>
+
+<section class="hero">
+<div class="eyebrow">TENNISGROWTH OPPORTUNITY RADAR</div>
+<h1>Find opportunities relevant to your role</h1>
+<p>TennisGrowth changes the questions depending on who you are and what you control. A coach, Head Coach, business owner, venue manager and committee member should not be asked the same things or receive the same recommendations.</p>
+</section>
+
+<div class="stepbar"><span id="st1" class="step on">1. Choose role</span><span id="st2" class="step">2. Relevant business data</span><span id="st3" class="step">3. Opportunities</span><span id="st4" class="step">4. Build action</span></div>
+
+<section id="roleStage" class="card">
+<div class="eyebrow">WHO ARE YOU?</div>
+<h3>Choose the role that best matches your responsibility</h3>
+<div class="rolegrid">
+<button class="rolebtn" data-role="coach"><strong>Independent Coach</strong><span>Income, hours, clients, pricing, private coaching, referrals and workload.</span></button>
+<button class="rolebtn" data-role="head"><strong>Head Coach / Director</strong><span>Programme, retention, progression, team capacity, courts and growth.</span></button>
+<button class="rolebtn" data-role="owner"><strong>Business Owner / Operator</strong><span>Revenue, margins, venues, managers, staffing leverage and scalability.</span></button>
+<button class="rolebtn" data-role="manager"><strong>Club / Venue Manager</strong><span>Membership, court use, customer experience, programme participation and facilities.</span></button>
+<button class="rolebtn" data-role="committee"><strong>Chair / Committee</strong><span>Membership, strategic priorities, court use, coaching contribution and governance.</span></button>
+</div>
+</section>
+
+<section id="dataStage" class="hidden">
+<div class="card rolehead"><div><span class="badge" id="roleBadge"></span><h3 id="roleTitle" style="margin:7px 0 0"></h3></div><button class="btn secondary" onclick="backToRoles()">Change role</button></div>
+<div class="card">
+<div id="dynamicFields" class="fields"></div>
+<div class="field" style="margin-top:12px"><label>Anything else TennisGrowth should consider?</label><textarea id="context" placeholder="Add anything the figures do not explain, such as goals, waiting lists, staffing issues, programme gaps, customer behaviour, committee priorities, local constraints or other relevant context."></textarea><div class="actions"><button class="mic" data-target="context">🎙 Speak</button></div><div id="contextStatus" class="status">Microphone ready.</div></div>
+<div class="actions"><button class="btn primary" onclick="analyse()">Run Opportunity Radar</button></div>
+</div>
+<div class="warning">TennisGrowth only analyses opportunities that are relevant to the role you selected. It should not recommend actions outside your control without flagging that another decision-maker is needed.</div>
+</section>
+
+<section id="resultsStage" class="hidden">
+<div id="execSummary" class="execSummary">
+  <div class="summaryHero">
+    <div class="eyebrow">EXECUTIVE SUMMARY</div>
+    <h2>What TennisGrowth found</h2>
+    <div id="summaryHeadline" class="big">Waiting for analysis</div>
+    <p id="summaryWhy" class="muted"></p>
+    <div class="visualRow">
+      <div class="visualStat"><strong id="summaryCount">0</strong><span>Opportunities detected</span></div>
+      <div class="visualStat"><strong id="summaryTopScore">0/100</strong><span>Top opportunity strength</span></div>
+      <div class="visualStat"><strong id="summaryConfidence">Medium</strong><span>Current confidence</span></div>
+    </div>
+  </div>
+  <div class="summarySide">
+    <div class="eyebrow">BEST NEXT MOVE</div>
+    <h3 id="summaryNextTitle" style="margin:6px 0"></h3>
+    <p id="summaryNextAction" class="muted"></p>
+    <div class="priorityBar"><div id="summaryPriorityFill" class="priorityFill" style="width:0%"></div></div>
+    <div id="summaryPriorityText" class="hint"></div>
+  </div>
+</div>
+<div class="card"><div class="eyebrow">OPPORTUNITY RADAR</div><h2>Your strongest opportunities</h2><p id="resultIntro" class="muted"></p></div>
+<div id="opps" class="opps"></div>
+<div class="card" style="margin-top:14px"><h3>What next?</h3><div class="actions"><button class="btn primary">Turn an opportunity into My Plan</button><button class="btn secondary" onclick="editData()">Edit information</button></div></div>
+</section>
+
+<section id="detailStage" class="hidden">
+<div id="detailProgress" class="progressStrip">
+  <span class="progressNode active">Opportunity</span>
+  <span class="progressNode">Questions</span>
+  <span class="progressNode">Refined view</span>
+  <span class="progressNode">My Plan</span>
+</div>
+  <button class="btn secondary" onclick="backToResults()" style="margin-bottom:12px">← Back to all opportunities</button>
+  <div class="detailHero">
+    <div class="eyebrow">EXPLORE OPPORTUNITY</div>
+    <h2 id="detailTitle"></h2>
+    <div id="detailMetric" class="detailMetric"></div>
+    <p id="detailWhy" class="muted"></p>
+  </div>
+
+  <div class="detailGrid">
+    <div>
+      <div class="detailBox">
+        <h3>Why TennisGrowth spotted this</h3>
+        <p id="detailEvidence"></p>
+      </div>
+
+      <div class="detailBox">
+        <h3>What this could mean</h3>
+        <p id="detailMeaning"></p>
+        <div id="detailCalc" class="calc hidden"></div>
+      </div>
+
+      <div class="detailBox">
+        <h3>Rob / TennisGrowth principle</h3>
+        <p id="detailPrinciple"></p>
+      </div>
+    </div>
+
+    <div>
+      <div class="detailBox">
+        <h3>What to investigate next</h3>
+        <div id="detailQuestions" class="questionList"></div>
+      </div>
+
+      <div id="whatChangedBox" class="changedBox hidden">
+        <h4>Updated assessment</h4>
+        <p id="whatChangedText"></p><div id="changeOnlyWrap" class="reasonBox" style="margin-top:10px"><strong>What changed:</strong> <span id="changeOnlyText"></span></div>
+      </div>
+      <div id="refinedPlanBox" class="refinedPlan hidden">
+        <h4>Recommended next action</h4>
+        <p id="refinedRecommendation"></p>
+      </div>
+      <div class="detailBox">
+        <h3>First action</h3>
+        <p id="detailNext"></p>
+        <div class="detailActions">
+          <button class="btn primary" onclick="addCurrentToPlan()">Add to My Plan</button>
+          <button class="btn secondary" onclick="backToResults()">Back to opportunities</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="planStage" class="hidden">
+  <button class="btn secondary" onclick="backFromPlan()" style="margin-bottom:12px">← Back</button>
+  <div class="planHero">
+    <div class="eyebrow">MY PLAN</div>
+    <h1 id="planTitle" style="margin:6px 0 8px">Opportunity added</h1>
+    <p class="muted">This turns the opportunity into something you can act on and track.</p>
+  </div>
+
+  <div class="planGrid">
+    <div>
+      <div class="planItem">
+        <div class="planMeta">SOURCE OPPORTUNITY</div>
+        <h3 id="planOpportunityTitle"></h3>
+        <p id="planOpportunityWhy"></p>
+      </div>
+
+      <div class="planItem">
+        <div class="planMeta">ACTION PLAN</div>
+        <div class="planFramework">
+          <div class="frameworkItem"><strong>Why this matters</strong><span id="planWhyMatters"></span></div>
+          <div class="frameworkItem"><strong>First step</strong><span id="planFirstStepText"></span></div>
+          <div class="frameworkItem"><strong>Expected outcome</strong><span id="planExpectedOutcome"></span></div>
+          <div class="frameworkItem"><strong>Success measure</strong><span id="planSuccessMeasure"></span></div>
+        </div>
+      </div>
+
+      <div class="planItem">
+        <div class="planMeta">YOUR ANSWERS</div>
+        <div id="planAnswers"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="planItem">
+        <div class="planMeta">PLAN DETAILS</div>
+        <div class="field">
+          <label>Owner</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:7px"><input id="planOwner" value="Me"><button class="mic" data-target="planOwner" type="button">🎙 Speak</button></div><div id="planOwnerStatus" class="status">Speak or type the owner.</div>
+        </div>
+        <div class="targetRow">
+          <div class="field">
+            <label>Target date</label>
+            <input id="planTargetDate" type="date">
+          </div>
+          <div class="field">
+            <label>Priority</label>
+            <select id="planPriority">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>First action</label>
+          <textarea id="planFirstAction" placeholder="What is the first thing you will do?"></textarea><div class="actions"><button class="mic" data-target="planFirstAction" type="button">🎙 Speak</button></div><div id="planFirstActionStatus" class="status">Speak or type the action.</div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="savePlan()">Save Plan</button>
+        </div>
+      </div>
+
+      <div id="savedPlanCard" class="planItem hidden">
+        <div class="planMeta">PLAN STATUS</div>
+        <span id="planStatusBadge" class="planStatus">Not started</span>
+        <h3 style="margin-top:12px">Plan saved</h3>
+        <p id="savedPlanSummary" class="muted"></p>
+        <div class="actions">
+          <button class="btn secondary" onclick="setPlanStatus('inprogress')">Mark In Progress</button>
+          <button class="btn primary" onclick="setPlanStatus('done')">Mark Complete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+let role=null;
+const configs={
+coach:{
+title:"Independent Coach Opportunity Review",
+fields:[
+["weeklyHours","Weekly coaching hours","e.g. 18","Your average total coaching hours in a normal week."],
+["targetHours","Target weekly coaching hours","e.g. 25","The weekly coaching hours you would ideally like to reach."],
+["privateClients","Current private lesson clients","e.g. 14","Number of clients currently taking individual lessons with you."],
+["groupClients","Current group coaching clients","e.g. 45","Number of individual customers currently attending your group sessions."],
+["hourlyRate","Average hourly coaching rate (£)","e.g. 35","Your approximate average gross income for one coaching hour."],
+["availableHours","Additional hours you could realistically coach","e.g. 8","Extra weekly hours you could deliver without creating an unrealistic workload."],
+["inactive","Previous / inactive customers you can contact","e.g. 120","Former customers or enquiries you are allowed and able to contact again."],
+["referrals","Approximate monthly referrals","e.g. 2","How many new customers usually come to you through recommendation each month."]
+]},
+head:{
+title:"Head Coach / Director Opportunity Review",
+fields:[
+["active","Active coaching customers","e.g. 320","Individual customers currently participating in your coaching programme."],
+["inactive","Inactive / previous contacts","e.g. 900","Former customers, previous enquiries or historic contacts you could potentially reactivate."],
+["retention","Estimated retention %","e.g. 72","Approximate percentage of customers who continue from one relevant programme period to the next."],
+["capacity","Total weekly group spaces","e.g. 180","Total customer places available across all group sessions in a typical week."],
+["filled","Weekly group spaces filled","e.g. 130","How many of those available group places are currently occupied."],
+["peak","Peak court utilisation %","e.g. 95","Approximate percentage of courts in use during your busiest customer-demand periods, usually after school, evenings and key weekend times."],
+["offpeak","Off-peak court utilisation %","e.g. 25","Approximate percentage of courts in use during quieter daytime or lower-demand periods."],
+["redPlayers","Junior Red stage players","e.g. 40","Players currently in the Red stage of the junior pathway."],
+["orangePlayers","Junior Orange stage players","e.g. 28","Players currently in the Orange stage of the junior pathway."],
+["greenPlayers","Junior Green stage players","e.g. 20","Players currently in the Green stage of the junior pathway."],
+["yellowPlayers","Junior Yellow stage players","e.g. 16","Players currently in the Yellow stage of the junior pathway."],
+["coaches","Coaches currently available","e.g. 3","Coaches you can realistically deploy in the programme, not just people loosely connected to the venue."],
+["coachNeed","Additional coaching hours needed weekly","e.g. 10","Weekly delivery hours you currently cannot cover or would like to add if the right coach were available."]
+]},
+owner:{
+title:"Business Owner / Operator Opportunity Review",
+fields:[
+["revenue","Annual coaching / business revenue (£)","e.g. 180000","Approximate total annual revenue generated by the tennis operation."],
+["profit","Estimated annual operating profit (£)","e.g. 45000","Approximate profit after normal operating costs, before personal tax."],
+["venues","Number of venues","e.g. 4","Number of separate clubs or venues your business operates across."],
+["active","Active customers","e.g. 850","Individual customers currently buying or participating in your services."],
+["inactive","Inactive / previous contacts","e.g. 2400","Historic customers or contacts who are not currently active."],
+["retention","Estimated retention %","e.g. 70","Approximate percentage of customers retained across the period you normally measure."],
+["staff","Coaches / staff across the business","e.g. 12","People who regularly deliver or operate the tennis business."],
+["ownerHours","Your own weekly delivery / operating hours","e.g. 35","Hours you personally spend coaching, managing or operating the business each week."],
+["capacity","Total weekly programme spaces","e.g. 650","Total available customer spaces across the programme each week."],
+["filled","Weekly programme spaces filled","e.g. 470","Number of those spaces currently occupied."]
+]},
+manager:{
+title:"Club / Venue Manager Opportunity Review",
+fields:[
+["members","Total club members","e.g. 450","Current paid or registered membership of the venue."],
+["coachingMembers","Members in coaching","e.g. 120","Club members currently participating in organised coaching."],
+["nonMemberCoaching","Non-members in coaching","e.g. 65","Coaching customers who are not currently club members."],
+["newMembersFromCoaching","New members from coaching last 12 months","e.g. 22","People who first entered through coaching and then became club members."],
+["peak","Peak court utilisation %","e.g. 90","Approximate percentage of courts in use during the venue's busiest periods."],
+["offpeak","Off-peak court utilisation %","e.g. 30","Approximate percentage of courts in use during quieter periods."],
+["retention","Membership retention %","e.g. 82","Approximate percentage of members who renew or remain members year to year."],
+["complaints","Customer / member complaints last 3 months","e.g. 4","Meaningful complaints or service issues raised in the last three months."]
+]},
+committee:{
+title:"Chair / Committee Opportunity Review",
+fields:[
+["members","Total members","e.g. 500","Current club membership."],
+["memberGrowth","Membership growth / decline % last 12 months","e.g. -4","Percentage change in total membership compared with roughly 12 months ago."],
+["retention","Membership retention %","e.g. 80","Approximate percentage of members who renew or remain members."],
+["peak","Peak court utilisation %","e.g. 95","Approximate court usage during the busiest periods."],
+["offpeak","Off-peak court utilisation %","e.g. 28","Approximate court usage during quieter periods."],
+["coachingParticipants","People in club coaching programme","e.g. 180","Total participants in the club's organised coaching programme."],
+["newMembersFromCoaching","New members generated from coaching last 12 months","e.g. 25","People who first engaged through coaching and subsequently joined the club."],
+["volunteers","Active committee / volunteer contributors","e.g. 9","People who regularly take responsibility for committee or volunteer work, rather than nominal names only."]
+]}
+};
+
+document.querySelectorAll(".rolebtn").forEach(b=>b.onclick=()=>selectRole(b.dataset.role,b));
+function selectRole(r,b){
+ role=r;document.querySelectorAll(".rolebtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ renderFields();
+ document.getElementById("roleStage").classList.add("hidden");document.getElementById("dataStage").classList.remove("hidden");
+ document.getElementById("st1").classList.remove("on");document.getElementById("st2").classList.add("on");window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderFields(){
+ const c=configs[role];
+ const roleNames={coach:"Independent Coach",head:"Head Coach / Director",owner:"Business Owner / Operator",manager:"Club / Venue Manager",committee:"Chair / Committee"};
+ document.getElementById("roleBadge").textContent=roleNames[role]||role;
+ document.getElementById("roleTitle").textContent=c.title;
+ const wrap=document.getElementById("dynamicFields");
+ wrap.innerHTML="";
+ c.fields.forEach(([id,label,ph,help])=>{
+  const d=document.createElement("div");
+  d.className="field";
+  d.innerHTML=`
+    <label>${label}</label>
+    <div class="fieldHelp"><span class="asterisk">*</span><strong>What this means:</strong> ${help}</div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:7px;align-items:start">
+      <input id="${id}" type="number" step="any" placeholder="${ph}">
+      <button class="mic" data-target="${id}" type="button">🎙 Speak</button>
+    </div>
+    <div id="${id}Status" class="status">Speak or type the answer.</div>`;
+  wrap.appendChild(d);
+ });
+}
+function backToRoles(){document.getElementById("dataStage").classList.add("hidden");document.getElementById("roleStage").classList.remove("hidden");document.getElementById("st2").classList.remove("on");document.getElementById("st1").classList.add("on")}
+function num(id){const e=document.getElementById(id);if(!e)return null;const x=parseFloat(e.value);return isFinite(x)?x:null}
+function money(n){return new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:0}).format(n)}
+function add(list,title,type,score,metric,why,next,calc=""){list.push({title,type,score,metric,why,next,calc})}
+function analyse(){
+ const list=[];
+ if(role==="coach"){
+   const h=num("weeklyHours"),target=num("targetHours"),avail=num("availableHours"),priv=num("privateClients"),group=num("groupClients"),inactive=num("inactive"),rate=num("hourlyRate"),refs=num("referrals");
+   if(h!==null&&target!==null&&target>h) add(list,"Coaching Hours Growth","Income",85,`${target-h} hour weekly gap`,`You want to move from ${h} to ${target} weekly hours.`,"Identify which hours can realistically be created through existing demand, private lessons or programme work.",rate!==null?`At ${money(rate)} per hour, ${target-h} additional hours would represent up to ${money((target-h)*rate)} additional weekly gross coaching income before costs.`:"");
+   if(inactive!==null&&inactive>20) add(list,"Client Reactivation","Growth",78,`${inactive} previous contacts`,`You already have a warm audience who know you.`,"Segment former clients and test a personal reactivation message.");
+   if(priv!==null&&group!==null&&group>0&&priv/group<0.35) add(list,"Private Lesson Conversion","Coaching",68,`${priv} private vs ${group} group clients`,`A proportion of suitable group clients may value individual coaching.`,"Check genuine demand and available court/time capacity before promoting private lessons.");
+   if(refs!==null&&refs<3) add(list,"Referral Engine","Acquisition",58,`${refs} monthly referrals`,`Word-of-mouth may be under-structured.`,"Create a simple referral prompt for satisfied clients rather than relying on passive recommendations.");
+   if(avail!==null&&avail<3) add(list,"Capacity Constraint","Workload",72,`${avail} spare hours`,`Your main constraint may be time rather than demand.`,"Prioritise pricing, product mix and leverage before trying to add more clients.");
+ }
+ if(role==="head"){
+   const active=num("active"),inactive=num("inactive"),ret=num("retention"),cap=num("capacity"),filled=num("filled"),peak=num("peak"),off=num("offpeak"),red=num("redPlayers"),orange=num("orangePlayers"),green=num("greenPlayers"),yellow=num("yellowPlayers"),coaches=num("coaches"),need=num("coachNeed");
+   if(inactive!==null&&active!==null&&inactive>active) add(list,"Database Reactivation","Growth",88,`${inactive} inactive contacts`,`Your historic audience is larger than your active base.`,"Segment and test a targeted reactivation campaign.");
+   if(ret!==null&&ret<80) add(list,"Retention Improvement","Retention",92,`${ret}% retention`,`Retention is below a strong target range and should be diagnosed before more acquisition.`,"Find whether loss occurs after joining, at renewal or at progression.");
+   if(cap!==null&&filled!==null&&cap>filled) add(list,"Unused Programme Capacity","Capacity",76,`${Math.round(filled/cap*100)}% utilisation`,`There are unfilled places in the current programme.`,"Identify which groups carry the spare capacity and whether the cause is demand, level, time or awareness.");
+   if(peak!==null&&off!==null&&peak-off>30) add(list,"Off-Peak Court Opportunity","Facilities",74,`${peak-off} point utilisation gap`,`Court pressure appears time-specific rather than total-capacity specific.`,"Test products suited to off-peak customer segments.");
+   const stages=[["Red",red],["Orange",orange],["Green",green],["Yellow",yellow]];
+   let worst=null;
+   for(let j=0;j<stages.length-1;j++){
+     const a=stages[j][1], b=stages[j+1][1];
+     if(a!==null&&b!==null&&a>0){
+       const ratio=b/a;
+       if(!worst||ratio<worst.ratio) worst={from:stages[j][0],to:stages[j+1][0],a,b,ratio};
+     }
+   }
+   if(worst&&worst.ratio<.75){
+     add(list,"Junior Progression Gap","Progression",84,
+       `${Math.round(worst.ratio*100)}% ${worst.from} → ${worst.to} ratio`,
+       `${worst.a} players are recorded at ${worst.from} and ${worst.b} at ${worst.to}. This flags a possible progression leak, but age profile, cohort timing and capacity still need checking.`,
+       `Check what happens when players should move from ${worst.from} to ${worst.to}: capacity, timetable, communication, readiness and whether players leave the pathway.`);
+   }
+   if(need!==null&&need>0) add(list,"Coaching Capacity / Recruitment","Team",80,`${need} hours weekly need`,`The programme has a delivery capacity requirement.`,"Define the actual role, guaranteed hours, qualification and growth potential before recruiting.");
+ }
+ if(role==="owner"){
+   const rev=num("revenue"),profit=num("profit"),venues=num("venues"),active=num("active"),inactive=num("inactive"),ret=num("retention"),staff=num("staff"),ownerHours=num("ownerHours"),cap=num("capacity"),filled=num("filled");
+   if(rev!==null&&profit!==null&&rev>0&&profit/rev<.2) add(list,"Margin Improvement","Profitability",90,`${Math.round(profit/rev*100)}% operating margin`,`Revenue may be growing without enough profit conversion.`,"Break down venue, programme and staffing contribution before chasing more revenue.");
+   if(inactive!==null&&active!==null&&inactive>active) add(list,"Business-Wide Reactivation","Growth",86,`${inactive} inactive contacts`,`The historic database is materially larger than the active customer base.`,"Segment by venue, programme and recency, then test reactivation.");
+   if(ret!==null&&ret<80) add(list,"Retention Across the Business","Retention",88,`${ret}% retention`,`Improving retention may create more value than additional acquisition.`,"Compare retention by venue and programme to find where leakage is concentrated.");
+   if(cap!==null&&filled!==null&&cap>filled) add(list,"Unused Business Capacity","Capacity",80,`${Math.round(filled/cap*100)}% utilisation`,`Available programme capacity exists across the operation.`,"Find which venue and time periods carry the spare capacity.");
+   if(ownerHours!==null&&ownerHours>30) add(list,"Owner Dependency","Scalability",83,`${ownerHours} owner hours/week`,`The business may still depend heavily on your own delivery or operations.`,"Identify work that can be delegated, systemised or transferred to managers/coaches.");
+   if(venues!==null&&venues>1) add(list,"Site-to-Site Performance Gap","Multi-site",75,`${venues} venues`,`Multi-site businesses often hide underperformance inside averages.`,"Compare revenue, retention, utilisation and staffing by venue rather than only company totals.");
+ }
+ if(role==="manager"){
+   const members=num("members"),coachMem=num("coachingMembers"),nonmem=num("nonMemberCoaching"),newFromCoach=num("newMembersFromCoaching"),peak=num("peak"),off=num("offpeak"),ret=num("retention"),complaints=num("complaints");
+   if(nonmem!==null&&newFromCoach!==null&&nonmem>0) add(list,"Coaching-to-Membership Conversion","Membership",88,`${newFromCoach} new members from coaching`,`Coaching is acting as an acquisition channel for the club.`,"Track conversion rate and create a clearer membership pathway for suitable non-member participants.");
+   if(peak!==null&&off!==null&&peak-off>30) add(list,"Off-Peak Facility Use","Facilities",82,`${peak-off} point utilisation gap`,`The venue has unused off-peak capacity.`,"Develop off-peak products before adding pressure to peak courts.");
+   if(ret!==null&&ret<85) add(list,"Member Retention","Retention",84,`${ret}% member retention`,`Member loss may be a bigger opportunity than acquisition.`,"Identify which segments are leaving and why.");
+   if(coachMem!==null&&members!==null&&members>0&&coachMem/members<.25) add(list,"Coaching Participation","Engagement",68,`${Math.round(coachMem/members*100)}% of members in coaching`,`A relatively small share of members currently engage with coaching.`,"Check demand, awareness, timetable and suitable products for under-engaged member segments.");
+   if(complaints!==null&&complaints>5) add(list,"Customer Experience Review","Experience",72,`${complaints} recent complaints`,`Repeated complaints can signal an operational or communication issue.`,"Group complaints by theme and identify root causes rather than handling each in isolation.");
+ }
+ if(role==="committee"){
+   const members=num("members"),growth=num("memberGrowth"),ret=num("retention"),peak=num("peak"),off=num("offpeak"),coaching=num("coachingParticipants"),newFromCoach=num("newMembersFromCoaching"),vol=num("volunteers");
+   if(growth!==null&&growth<0) add(list,"Membership Growth Recovery","Membership",90,`${growth}% membership change`,`Membership has declined over the last 12 months.`,"Separate acquisition from retention and identify which member segments are changing.");
+   if(ret!==null&&ret<85) add(list,"Membership Retention","Retention",86,`${ret}% retention`,`Retention may be a strategic priority for the club.`,"Understand why members leave before increasing acquisition spend.");
+   if(peak!==null&&off!==null&&peak-off>30) add(list,"Court Utilisation Balance","Facilities",80,`${peak-off} point utilisation gap`,`The court issue appears to be timing rather than total supply.`,"Explore products and access policies that improve off-peak use without harming member experience.");
+   if(coaching!==null&&newFromCoach!==null&&coaching>0) add(list,"Coaching Contribution to Membership","Strategy",84,`${newFromCoach} new members from coaching`,`The coaching programme may be contributing more to membership growth than the committee currently measures.`,"Track non-member coaching participation and conversion into membership.");
+   if(vol!==null&&vol<6) add(list,"Volunteer / Committee Capacity","Governance",70,`${vol} active contributors`,`Limited volunteer capacity can restrict execution even when strategy is clear.`,"Prioritise fewer initiatives and clarify ownership rather than expanding the workload.");
+ }
+ list.sort((a,b)=>b.score-a.score);
+ currentOpportunities=list.slice(0,6);
+ renderResults(currentOpportunities);
+}
+function renderResults(list){
+ currentOpportunities=list.slice(0,6);
+ populateExecutiveSummary(currentOpportunities);
+ document.getElementById("dataStage").classList.add("hidden");document.getElementById("resultsStage").classList.remove("hidden");
+ document.getElementById("st2").classList.remove("on");document.getElementById("st3").classList.add("on");
+ document.getElementById("resultIntro").textContent=`These recommendations are based on the ${configs[role].title.toLowerCase()} and only use the information you supplied.`;
+ const wrap=document.getElementById("opps");wrap.innerHTML="";
+ if(!list.length){wrap.innerHTML='<div class="card"><h3>Not enough evidence yet</h3><p class="muted">Add more relevant information before TennisGrowth tries to rank opportunities.</p></div>';return}
+ list.slice(0,6).forEach((o,i)=>{
+   const cls=o.score>=80?"high":o.score>=65?"med":"low";
+   const el=document.createElement("article");el.className="opp "+cls;
+   el.innerHTML=`<div class="rank">#${i+1} · ${o.type} · Opportunity strength ${o.score}/100</div><h3>${o.title}</h3><div class="metric">${o.metric}</div><p><strong>Why it matters:</strong> ${o.why}</p><p><strong>Recommended next investigation:</strong> ${o.next}</p>${o.calc?`<div class="calc"><strong>Illustrative calculation</strong><br>${o.calc}</div>`:""}<div class="actions"><button class="btn primary explore-btn" data-index="${i}">Explore Opportunity</button><button class="btn secondary plan-btn" data-index="${i}">Add to My Plan</button></div>`;
+   wrap.appendChild(el);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function editData(){document.getElementById("resultsStage").classList.add("hidden");document.getElementById("dataStage").classList.remove("hidden");document.getElementById("st3").classList.remove("on");document.getElementById("st2").classList.add("on")}
+
+let currentOpportunities=[];
+let currentOpportunityIndex=null;
+
+function detailQuestionsFor(o){
+  const qs=[];
+  if(o.title.includes("Retention")){
+    qs.push("Which customer or member groups have the weakest retention?");
+    qs.push("At what point are people leaving: early, at renewal, or when they should progress?");
+    qs.push("Have there been recent changes in programme, coach, timetable, pricing or communication?");
+  } else if(o.title.includes("Reactivation")){
+    qs.push("How recent are the inactive contacts?");
+    qs.push("Can you segment them by programme, venue or reason for leaving?");
+    qs.push("What relevant offer or reason to return could you give them?");
+  } else if(o.title.includes("Capacity")){
+    qs.push("Which specific programmes or time slots have the unused capacity?");
+    qs.push("Is the issue demand, timetable, level, coach availability or awareness?");
+  } else if(o.title.includes("Progression")){
+    qs.push("Where exactly are players leaving the pathway?");
+    qs.push("Is the next stage available at the right time and level?");
+    qs.push("Are parents and players clear about the next step?");
+  } else if(o.title.includes("Membership")){
+    qs.push("How many non-members currently take part in coaching?");
+    qs.push("Is there a clear membership pathway or offer?");
+    qs.push("Do you track coaching participants who later become members?");
+  } else {
+    qs.push("What is the biggest constraint stopping this opportunity being acted on?");
+    qs.push("What information would make the decision clearer?");
+  }
+  return qs;
+}
+
+function principleFor(o){
+  if(o.title.includes("Retention")) return "Do not spend more on acquisition until you understand why existing customers or members are leaving.";
+  if(o.title.includes("Membership")) return "Do not treat coaching only as coaching revenue. Measure whether it also creates membership value for the club.";
+  if(o.title.includes("Capacity")) return "Unused capacity is not automatically an opportunity. First establish whether there is real demand at that time and for that product.";
+  if(o.title.includes("Reactivation")) return "A warm historic audience can be more commercially valuable than constantly chasing completely new leads.";
+  if(o.title.includes("Progression")) return "A drop between programme stages is an indicator, not proof of failure. Check cohort movement, capacity and communication before changing the pathway.";
+  return "Evidence before assumption. Understand the commercial consequence before deciding what action to take.";
+}
+
+function meaningFor(o){
+  if(o.title.includes("Retention")) return "If the loss is concentrated in one segment, programme or stage, improving that leak may create more value than increasing marketing spend.";
+  if(o.title.includes("Membership")) return "Coaching may be functioning as a membership acquisition channel. A clearer conversion pathway could increase the club-wide value of the coaching programme.";
+  if(o.title.includes("Reactivation")) return "There may be growth available inside your existing database without paying to acquire a completely new audience.";
+  if(o.title.includes("Capacity")) return "You may have room to grow without adding courts or coaches, but only if the available capacity matches real customer demand.";
+  if(o.title.includes("Progression")) return "There may be a customer journey issue between programme stages that affects both retention and future revenue.";
+  return "This opportunity appears worth investigating further based on the information supplied.";
+}
+
+function openOpportunity(i){
+  currentOpportunityIndex=i;
+  const o=currentOpportunities[i];
+  if(!o) return;
+  document.getElementById("resultsStage").classList.add("hidden");
+  document.getElementById("detailStage").classList.remove("hidden");
+  document.getElementById("detailTitle").textContent=o.title;
+  document.getElementById("detailMetric").textContent=o.metric;
+  document.getElementById("detailWhy").textContent=o.why;
+  document.getElementById("detailEvidence").textContent=o.why;
+  document.getElementById("detailMeaning").textContent=meaningFor(o);
+  document.getElementById("detailPrinciple").textContent=principleFor(o);
+  document.getElementById("detailNext").textContent=o.next;
+  const calc=document.getElementById("detailCalc");
+  if(o.calc){calc.classList.remove("hidden");calc.innerHTML="<strong>Illustrative calculation</strong><br>"+o.calc}else{calc.classList.add("hidden");calc.innerHTML=""}
+  document.getElementById("detailQuestions").innerHTML=detailQuestionsFor(o).map((q,n)=>`<div class="qrow"><label>${n+1}. ${q}</label><textarea placeholder="Speak or type your answer..."></textarea></div>`).join("");
+  document.getElementById("st3").classList.remove("on");document.getElementById("st4").classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function backToResults(){
+  document.getElementById("detailStage").classList.add("hidden");
+  document.getElementById("resultsStage").classList.remove("hidden");
+  document.getElementById("st4").classList.remove("on");document.getElementById("st3").classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function addCurrentToPlan(){
+  const o=currentOpportunities[currentOpportunityIndex];
+  if(!o) return;
+  alert(o.title+" added to My Plan for this prototype.");
+}
+function quickAddToPlan(i){
+  const o=currentOpportunities[i];
+  if(!o) return;
+  alert(o.title+" added to My Plan for this prototype.");
+}
+
+
+function spokenNumberToValue(text){
+  if(!text) return "";
+
+  let t=String(text).toLowerCase().trim()
+    .replace(/£/g," pounds ")
+    .replace(/,/g,"")
+    .replace(/\bsterling\b/g," pounds ")
+    .replace(/\bper cent\b/g," percent")
+    .replace(/\bpercentage\b/g," percent")
+    .replace(/\bgrand\b/g," thousand")
+    .replace(/-/g," ")
+    .replace(/\band\b/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+
+  let negative=false;
+  if(/\b(minus|negative)\b/.test(t)){
+    negative=true;
+    t=t.replace(/\b(minus|negative)\b/g,"").trim();
+  }
+
+  t=t.replace(/\b(pounds?|quid|percent|customers?|members?|venues?|hours?|people|players?)\b/g," ")
+     .replace(/\s+/g," ")
+     .trim();
+
+  const scale={thousand:1e3,million:1e6,billion:1e9,trillion:1e12};
+
+  let m=t.match(/^(\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion)\b/);
+  if(m){
+    let value=parseFloat(m[1])*scale[m[2]];
+    if(negative) value=-value;
+    return String(Number.isInteger(value)?Math.trunc(value):value);
+  }
+
+  if(/^\d+(?:\.\d+)?$/.test(t)){
+    let value=parseFloat(t);
+    if(negative) value=-value;
+    return String(Number.isInteger(value)?Math.trunc(value):value);
+  }
+
+  const ones={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,
+    ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,
+    seventeen:17,eighteen:18,nineteen:19};
+  const tens={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+
+  const tokens=t.split(/\s+/).filter(Boolean);
+  let total=0,current=0,found=false;
+  let decimal=false,decimalDigits="";
+
+  for(const w of tokens){
+    if(w==="point"){
+      decimal=true;
+      continue;
+    }
+
+    if(decimal){
+      if(ones[w]!==undefined && ones[w] <= 9){
+        decimalDigits+=String(ones[w]);
+        found=true;
+        continue;
+      }
+      if(scale[w]){
+        const whole=current+(decimalDigits?parseFloat("0."+decimalDigits):0);
+        total+=whole*scale[w];
+        current=0;decimal=false;decimalDigits="";
+        found=true;
+        continue;
+      }
+    }
+
+    if(ones[w]!==undefined){
+      current+=ones[w];
+      found=true;
+      continue;
+    }
+
+    if(tens[w]!==undefined){
+      current+=tens[w];
+      found=true;
+      continue;
+    }
+
+    if(w==="hundred"){
+      current=(current||1)*100;
+      found=true;
+      continue;
+    }
+
+    if(scale[w]){
+      total+=(current||1)*scale[w];
+      current=0;
+      found=true;
+      continue;
+    }
+  }
+
+  if(decimal && decimalDigits){
+    current+=parseFloat("0."+decimalDigits);
+  }
+
+  if(!found) return text;
+
+  let value=total+current;
+  if(negative) value=-value;
+  return String(Number.isInteger(value)?Math.trunc(value):value);
+}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+
+function tennisGrowthCorrectText(text){
+  if(!text) return "";
+  return String(text)
+    .replace(/\btennis courses\b/gi,"tennis courts")
+    .replace(/\btennis course\b/gi,"tennis court")
+    .replace(/\bcourses\b/gi,"courts")
+    .replace(/\bcourse\b/gi,"court")
+    .replace(/\bretension\b/gi,"retention")
+    .replace(/\butilization\b/gi,"utilisation")
+    .replace(/\bprograms\b/gi,"programmes")
+    .replace(/\bprogram\b/gi,"programme")
+    .replace(/\bred bull\b/gi,"Red ball")
+    .replace(/\borange bull\b/gi,"Orange ball")
+    .replace(/\bgreen bull\b/gi,"Green ball")
+    .replace(/\byellow bull\b/gi,"Yellow ball")
+    .replace(/\bclub spark\b/gi,"ClubSpark")
+    .replace(/\btennis growth\b/gi,"TennisGrowth");
+}
+
+
+let activeSpeechButton=null;
+let activeSpeechTarget=null;
+let activeSpeechStatus=null;
+let activeSpeechTranscript="";
+let speechWasManuallyStopped=false;
+
+function setSpeechButtonIdle(btn){
+  if(!btn) return;
+  btn.classList.remove("live");
+  btn.style.background="";
+  btn.style.color="";
+  btn.style.borderColor="";
+  btn.textContent="🎙 Speak";
+}
+
+function setSpeechButtonListening(btn){
+  btn.classList.add("live");
+  btn.style.background="#d61f2c";
+  btn.style.color="#fff";
+  btn.style.borderColor="#ff6b75";
+  btn.textContent="■ STOP LISTENING";
+}
+
+function isNumericField(el){
+  return el && el.tagName==="INPUT" && el.type==="number";
+}
+
+function commitSpeechToField(){
+  if(!activeSpeechTarget) return false;
+  const spoken=(activeSpeechTranscript||"").trim();
+  if(!spoken) return false;
+
+  if(isNumericField(activeSpeechTarget)){
+    const parsed=spokenNumberToValue(spoken);
+    if(/^[-+]?\d+(?:\.\d+)?$/.test(parsed)){
+      activeSpeechTarget.value=parsed;
+      activeSpeechTarget.dispatchEvent(new Event("input",{bubbles:true}));
+      activeSpeechTarget.dispatchEvent(new Event("change",{bubbles:true}));
+      return parsed;
+    }
+    return false;
+  }
+
+  const existing=activeSpeechTarget.dataset.speechStartValue||"";
+  const corrected=tennisGrowthCorrectText(spoken);
+  const value=(existing+(existing&&corrected?" ":"")+corrected).trim();
+  activeSpeechTarget.value=value;
+  activeSpeechTarget.dispatchEvent(new Event("input",{bubbles:true}));
+  activeSpeechTarget.dispatchEvent(new Event("change",{bubbles:true}));
+  return value;
+}
+
+function clearSpeechSession(){
+  setSpeechButtonIdle(activeSpeechButton);
+  if(activeSpeechTarget) delete activeSpeechTarget.dataset.speechStartValue;
+  activeSpeechButton=null;
+  activeSpeechTarget=null;
+  activeSpeechStatus=null;
+  activeSpeechTranscript="";
+  speechWasManuallyStopped=false;
+  rec=null;
+}
+
+function startUnifiedSpeech(btn,target,status){
+  if(!SR){
+    if(status) status.textContent="Microphone is not available in this browser. You can still type the answer.";
+    return;
+  }
+
+  activeSpeechButton=btn;
+  activeSpeechTarget=target;
+  activeSpeechStatus=status;
+  activeSpeechTranscript="";
+  speechWasManuallyStopped=false;
+  target.dataset.speechStartValue=isNumericField(target) ? "" : target.value.trim();
+
+  const localRec=new SR();
+  rec=localRec;
+  localRec.lang="en-GB";
+  localRec.continuous=true;
+  localRec.interimResults=true;
+  localRec.maxAlternatives=1;
+
+  localRec.onstart=()=>{
+    setSpeechButtonListening(btn);
+    if(status) status.textContent="Listening now. Press STOP LISTENING when you are finished.";
+  };
+
+  localRec.onresult=ev=>{
+    let full="";
+    for(let i=0;i<ev.results.length;i++){
+      const part=ev.results[i][0].transcript.trim();
+      full+=(full?" ":"")+part;
+    }
+    activeSpeechTranscript=full.trim();
+
+    // Live preview goes into the actual text box. Numeric fields are committed
+    // as soon as the spoken words can be converted to a valid number.
+    if(isNumericField(target)){
+      const parsed=spokenNumberToValue(activeSpeechTranscript);
+      if(/^[-+]?\d+(?:\.\d+)?$/.test(parsed)){
+        target.value=parsed;
+        target.dispatchEvent(new Event("input",{bubbles:true}));
+        if(status) status.textContent="Listening now. Entered "+Number(parsed).toLocaleString("en-GB")+". Press STOP LISTENING when finished.";
+      }else if(status){
+        status.textContent="Listening now. Press STOP LISTENING when finished.";
+      }
+    }else{
+      const existing=target.dataset.speechStartValue||"";
+      const correctedLive=tennisGrowthCorrectText(activeSpeechTranscript);
+      target.value=(existing+(existing&&correctedLive?" ":"")+correctedLive).trim();
+      target.dispatchEvent(new Event("input",{bubbles:true}));
+      if(status) status.textContent="Listening now. Your words are being added to the box above. Press STOP LISTENING when finished.";
+    }
+  };
+
+  localRec.onerror=ev=>{
+    setSpeechButtonIdle(btn);
+    if(status){
+      if(ev.error==="not-allowed" || ev.error==="service-not-allowed"){
+        status.textContent="Microphone permission is blocked. Allow microphone access in your browser, then try again.";
+      }else if(ev.error==="no-speech"){
+        status.textContent="No speech was detected. Press Speak and try again.";
+      }else{
+        status.textContent="Voice input stopped unexpectedly. You can retry or type the answer.";
+      }
+    }
+    if(rec===localRec) clearSpeechSession();
+  };
+
+  localRec.onend=()=>{
+    const committed=commitSpeechToField();
+    setSpeechButtonIdle(btn);
+    if(status){
+      if(committed!==false){
+        status.textContent="Added to the box above. Review it or press Speak to change it.";
+      }else if(activeSpeechTranscript.trim()){
+        status.textContent="I heard you, but could not convert that answer. Please try again or type it.";
+      }else{
+        status.textContent="No speech was captured. Press Speak and try again.";
+      }
+    }
+    if(rec===localRec) clearSpeechSession();
+  };
+
+  try{
+    localRec.start();
+  }catch(err){
+    if(status) status.textContent="Voice input could not start. Try again or type the answer.";
+    clearSpeechSession();
+  }
+}
+
+document.addEventListener("click", function(e){
+  const btn=e.target.closest(".mic[data-target]");
+  if(!btn) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const target=document.getElementById(btn.dataset.target);
+  const status=document.getElementById(btn.dataset.target+"Status");
+  if(!target) return;
+
+  if(rec){
+    if(btn===activeSpeechButton){
+      speechWasManuallyStopped=true;
+      // Commit immediately on the user's STOP press, then stop recognition.
+      commitSpeechToField();
+      try{rec.stop()}catch(err){}
+    }
+    return;
+  }
+
+  startUnifiedSpeech(btn,target,status);
+});
+
+
+
+function opportunityMeaning(o){
+ if(o.title.includes("Retention")) return "The first job is to find where the leakage occurs. If one venue, programme, coach, stage or renewal point is responsible for most losses, fixing that may create more value than simply increasing acquisition.";
+ if(o.title.includes("Membership")) return "Coaching may be generating wider club value by bringing non-members into membership. The next step is to measure and improve that pathway.";
+ if(o.title.includes("Reactivation")) return "There may be growth available from people who already know the business, potentially reducing reliance on completely new customer acquisition.";
+ if(o.title.includes("Capacity")) return "There may be room to grow inside existing resources, but spare capacity only has value where genuine customer demand exists.";
+ if(o.title.includes("Progression")) return "The customer pathway may be leaking between stages. That can affect retention, customer experience and future revenue.";
+ return "The information supplied suggests this is worth investigating before deciding whether to act.";
+}
+function opportunityQuestions(o){
+ let q=[];
+ if(o.title.includes("Retention")) q=[
+  "Which programmes, venues or customer groups have the weakest retention?",
+  "At what point are customers leaving: early in the programme, at renewal, or when they should progress?",
+  "Do you know the main reasons customers give for leaving?"
+ ];
+ else if(o.title.includes("Membership")) q=[
+  "How many non-members currently participate in coaching?",
+  "Do they receive a clear invitation or pathway to become members?",
+  "Do you track which coaching participants later join the club?"
+ ];
+ else if(o.title.includes("Reactivation")) q=[
+  "How recent are the inactive contacts?",
+  "Can you segment them by venue, programme or reason for leaving?",
+  "What relevant reason could you give them to return now?"
+ ];
+ else if(o.title.includes("Capacity")) q=[
+  "Which specific sessions or time slots have the unused capacity?",
+  "Is the constraint demand, timetable, level, coach availability or awareness?",
+  "Are those spaces available at times customers actually want?"
+ ];
+ else q=[
+  "What is currently stopping you acting on this opportunity?",
+  "What additional information would make the decision clearer?"
+ ];
+ return q;
+}
+function openOpportunity(i){
+ const o=currentOpportunities[i];
+ if(!o){alert("This opportunity could not be opened. Please run the Opportunity Radar again.");return;}
+ currentOpportunityIndex=i;
+ document.getElementById("resultsStage").classList.add("hidden");
+ document.getElementById("detailStage").classList.remove("hidden");
+ document.getElementById("detailTitle").textContent=o.title;
+ document.getElementById("detailMetric").textContent=o.metric||"";
+ document.getElementById("detailWhy").textContent=o.why||"";
+ document.getElementById("detailEvidence").textContent=o.why||"";
+ document.getElementById("detailMeaning").textContent=opportunityMeaning(o);
+ document.getElementById("detailNext").textContent=o.next||"";
+ const c=document.getElementById("detailCalc");
+ if(o.calc){c.classList.remove("hidden");c.innerHTML="<strong>Illustrative calculation</strong><br>"+o.calc}else{c.classList.add("hidden");c.innerHTML=""}
+ document.getElementById("detailQuestions").innerHTML=opportunityQuestions(o).map((q,n)=>`
+  <div style="margin:12px 0;padding:10px;border:1px solid #2e5267;border-radius:10px;background:#0b2233">
+    <label>${n+1}. ${q}</label>
+    <textarea id="oppAnswer_${n}" placeholder="Speak or type your answer..."></textarea>
+    <div class="actions">
+      <button class="mic" data-target="oppAnswer_${n}" type="button">🎙 Speak</button>
+    </div>
+    <div id="oppAnswer_${n}Status" class="status">Speak or type the answer.</div>
+  </div>`).join("");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function backToResults(){
+ document.getElementById("detailStage").classList.add("hidden");
+ document.getElementById("resultsStage").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function quickAddToPlan(i){
+ const o=currentOpportunities[i];
+ if(o) alert(o.title+" has been added to My Plan in this test build.");
+}
+function addCurrentToPlan(){
+ const o=currentOpportunities[currentOpportunityIndex];
+ if(o) alert(o.title+" has been added to My Plan in this test build.");
+}
+
+
+document.addEventListener("click", function(e){
+  const explore=e.target.closest(".explore-btn");
+  if(explore){
+    const idx=Number(explore.dataset.index);
+    openOpportunity(idx);
+    return;
+  }
+  const plan=e.target.closest(".plan-btn");
+  if(plan){
+    const idx=Number(plan.dataset.index);
+    quickAddToPlan(idx);
+    return;
+  }
+});
+
+
+function quickAddToPlan(i){
+  const o=currentOpportunities[i];
+  if(!o) return;
+  alert(o.title+" added to My Plan in this test build.");
+}
+function addCurrentToPlan(){
+  const o=currentOpportunities[currentOpportunityIndex];
+  if(!o) return;
+  const box=document.getElementById("planConfirmation");
+  if(box){
+    box.classList.remove("hidden");
+    box.innerHTML="<strong>"+o.title+" added to My Plan.</strong><br><span class='muted'>The next production step will create actions, owner, target date and progress tracking.</span>";
+  } else {
+    alert(o.title+" added to My Plan in this test build.");
+  }
+}
+
+
+let planSourceStage="detail";
+let planSaved=false;
+
+function collectOpportunityAnswers(){
+  const answers=[];
+  document.querySelectorAll('#detailQuestions textarea').forEach((ta,idx)=>{
+    const wrapper=ta.closest("div");
+    const label=wrapper ? wrapper.querySelector("label") : null;
+    const value=ta.value.trim();
+    if(value){
+      answers.push({
+        question: label ? label.textContent.replace(/^\d+\.\s*/,"") : "Additional information",
+        answer: value
+      });
+    }
+  });
+  return answers;
+}
+
+function openPlanFromOpportunity(o, source){
+  if(!o) return;
+  planSourceStage=source||"detail";
+  document.getElementById("resultsStage").classList.add("hidden");
+  const detail=document.getElementById("detailStage");
+  if(detail) detail.classList.add("hidden");
+  document.getElementById("dataStage").classList.add("hidden");
+  document.getElementById("roleStage").classList.add("hidden");
+
+  document.getElementById("planStage").classList.remove("hidden");
+  document.getElementById("planOpportunityTitle").textContent=o.title;
+  document.getElementById("planOpportunityWhy").textContent=o.why||"";
+  document.getElementById("planRecommendedAction").textContent=o.next||"";
+  document.getElementById("planFirstAction").value=o.next||"";
+
+  const answers=source==="detail" ? collectOpportunityAnswers() : [];
+  document.getElementById("planAnswers").innerHTML=answers.length
+    ? answers.map(a=>`<div class="answerBlock"><strong>${escapePlan(a.question)}</strong><br>${escapePlan(a.answer)}</div>`).join("")
+    : '<p class="muted">No additional opportunity questions were answered before adding this item. You can still edit the plan before saving.</p>';
+
+  // Default target date: 14 days from now.
+  const d=new Date();
+  d.setDate(d.getDate()+14);
+  document.getElementById("planTargetDate").value=d.toISOString().slice(0,10);
+
+  document.getElementById("savedPlanCard").classList.add("hidden");
+  planSaved=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function escapePlan(s){
+  return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));
+}
+
+function addCurrentToPlan(){
+  const o=currentOpportunities[currentOpportunityIndex];
+  if(!o){
+    alert("Please open an opportunity first.");
+    return;
+  }
+  openPlanFromOpportunity(o,"detail");
+}
+
+function quickAddToPlan(i){
+  const o=currentOpportunities[i];
+  if(!o){
+    alert("Please run the Opportunity Radar again.");
+    return;
+  }
+  currentOpportunityIndex=i;
+  openPlanFromOpportunity(o,"results");
+}
+
+function savePlan(){
+  const o=currentOpportunities[currentOpportunityIndex];
+  if(!o) return;
+  const owner=document.getElementById("planOwner").value.trim()||"Me";
+  const date=document.getElementById("planTargetDate").value;
+  const priority=document.getElementById("planPriority").value;
+  const first=document.getElementById("planFirstAction").value.trim();
+  if(!first){
+    alert("Add a first action before saving the plan.");
+    return;
+  }
+  document.getElementById("savedPlanSummary").textContent=
+    `Owner: ${owner} · Priority: ${priority} · Target: ${date||"Not set"} · First action: ${first}`;
+  const card=document.getElementById("savedPlanCard");
+  card.classList.remove("hidden");
+  document.getElementById("planStatusBadge").className="planStatus";
+  document.getElementById("planStatusBadge").textContent="Not started";
+  planSaved=true;
+  card.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function setPlanStatus(status){
+  const badge=document.getElementById("planStatusBadge");
+  if(status==="inprogress"){
+    badge.className="planStatus inprogress";
+    badge.textContent="In Progress";
+  }else{
+    badge.className="planStatus done";
+    badge.textContent="Complete";
+  }
+}
+
+function backFromPlan(){
+  document.getElementById("planStage").classList.add("hidden");
+  if(planSourceStage==="detail"){
+    document.getElementById("detailStage").classList.remove("hidden");
+  }else{
+    document.getElementById("resultsStage").classList.remove("hidden");
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// Replace the generic results-stage CTA with a useful instruction.
+document.addEventListener("DOMContentLoaded",()=>{
+  const results=document.getElementById("resultsStage");
+  if(results){
+    const generic=[...results.querySelectorAll("button")].find(b=>b.textContent.trim()==="Turn an opportunity into My Plan");
+    if(generic){
+      generic.textContent="Choose an opportunity above";
+      generic.classList.remove("primary");
+      generic.classList.add("secondary");
+      generic.onclick=()=>alert("Choose an opportunity above, then use Explore Opportunity or Add to My Plan.");
+    }
+  }
+});
+
+
+
+
+
+function confidenceForOpportunity(o){
+  if(!o) return {label:"Low",cls:"conf-low"};
+  if(o.score>=85) return {label:"High",cls:"conf-high"};
+  if(o.score>=65) return {label:"Medium",cls:"conf-med"};
+  return {label:"Low",cls:"conf-low"};
+}
+
+function populateExecutiveSummary(list){
+  const count=list.length;
+  document.getElementById("summaryCount").textContent=count;
+  if(!count){
+    document.getElementById("summaryHeadline").textContent="Not enough evidence yet";
+    document.getElementById("summaryWhy").textContent="Add more relevant business information so TennisGrowth can identify evidence-based opportunities.";
+    document.getElementById("summaryTopScore").textContent="0/100";
+    document.getElementById("summaryNextTitle").textContent="Add more information";
+    document.getElementById("summaryNextAction").textContent="Complete more of the role-specific data before acting.";
+    document.getElementById("summaryPriorityFill").style.width="0%";
+    document.getElementById("summaryPriorityText").textContent="Priority cannot be ranked yet.";
+    return;
+  }
+  const top=list[0];
+  const conf=confidenceForOpportunity(top);
+  document.getElementById("summaryHeadline").textContent=top.title;
+  document.getElementById("summaryWhy").textContent="This is currently the strongest opportunity because "+top.why.charAt(0).toLowerCase()+top.why.slice(1);
+  document.getElementById("summaryTopScore").textContent=Math.round(top.score)+"/100";
+  document.getElementById("summaryConfidence").textContent=conf.label;
+  document.getElementById("summaryNextTitle").textContent=top.title;
+  document.getElementById("summaryNextAction").textContent=top.next;
+  document.getElementById("summaryPriorityFill").style.width=Math.min(100,top.score)+"%";
+  document.getElementById("summaryPriorityText").textContent="Ranked #1 from the information supplied.";
+}
+
+function whyAskQuestion(q,o){
+  const x=q.toLowerCase();
+  if(x.includes("stopping")) return "This tells TennisGrowth whether the constraint is demand, capacity, people, time, money or decision authority.";
+  if(x.includes("additional information")) return "This checks whether there is a missing fact that could materially change the recommendation.";
+  if(x.includes("weakest retention")) return "This identifies where the retention problem is concentrated instead of treating the whole business as equally weak.";
+  if(x.includes("point are customers leaving")) return "This shows where the customer journey is leaking, which determines the right intervention.";
+  if(x.includes("reasons customers give")) return "This separates assumed causes from actual customer evidence.";
+  if(x.includes("non-members")) return "This establishes the size of the possible coaching-to-membership opportunity.";
+  if(x.includes("pathway")) return "This tests whether the problem is conversion process rather than demand.";
+  if(x.includes("track")) return "If conversion is not measured, TennisGrowth cannot distinguish a real opportunity from anecdotal success.";
+  if(x.includes("specific sessions")) return "Unused capacity only matters if we know exactly where it sits.";
+  return "We are asking this because the answer could change the recommendation or the priority.";
+}
+
+function analyseFollowUpAnswers(o){
+  const answers=collectOpportunityAnswers();
+  const combined=tennisGrowthCorrectText(answers.map(a=>a.answer).join(" ").toLowerCase());
+
+  let r={
+    assessment:"Based on the information supplied, this opportunity remains worth investigating.",
+    change:"No material change. Your answers confirm the original assessment.",
+    changed:false,
+    action:o.next,
+    firstStep:o.next,
+    outcome:"Turn the opportunity into a measurable business improvement.",
+    success:"A clear baseline and measurable improvement in the relevant metric."
+  };
+
+  if(!answers.length) return r;
+
+  if(o.title.includes("Site-to-Site")){
+    r.assessment="There is a meaningful performance gap between venues. The next job is to separate whether that gap is being driven by demand, people, operations or local-market conditions.";
+    r.action="Compare every venue using the same measures, then address the single biggest constraint at the weaker site.";
+    r.firstStep="Create one venue comparison covering revenue, retention, court utilisation and staffing for the same period.";
+    r.outcome="Identify the real cause of the weaker site's performance rather than treating the whole site as one problem.";
+    r.success="One confirmed root cause and one corrective action assigned to an owner.";
+
+    if(/coach|team|staff|recruit|people|manager/.test(combined)){
+      r.assessment="The site-to-site gap appears to be driven more by coaching or team capacity than by lack of demand.";
+      r.change="Your answers moved the diagnosis towards a staffing or team-capacity constraint.";
+      r.changed=true;
+      r.action="Prioritise the weaker site's coaching or staffing constraint before trying to create more demand there.";
+      r.firstStep="Compare staffing capacity and programme delivery at each venue, then identify the weakest site's specific people gap.";
+      r.outcome="Decide whether the site needs recruitment, redeployment, management support or improved coaching consistency.";
+      r.success="One confirmed people constraint with an owner and target date.";
+    } else if(/marketing|lead|enquir|demand|customer|awareness/.test(combined)){
+      r.assessment="The site-to-site gap appears more likely to be driven by demand generation or conversion than by staffing.";
+      r.change="Your answers shifted the diagnosis towards acquisition or conversion.";
+      r.changed=true;
+      r.action="Compare enquiries, conversion and active-customer levels by venue before changing staffing or programme structure.";
+      r.firstStep="Pull the same recent enquiry and conversion figures for every venue.";
+      r.outcome="Establish whether the weaker site has an acquisition problem or a conversion problem.";
+      r.success="A site-level conversion baseline and one targeted improvement action.";
+    }
+  }
+
+  if(o.title.includes("Retention")){
+    r.assessment="Retention is the main constraint, but the system needs to identify exactly where the customer journey is leaking before recommending a broad fix.";
+    r.action="Break retention down by programme, customer segment and stage of the journey, then prioritise the biggest leak.";
+    r.firstStep="Identify the programme or customer segment with the weakest retention over the same period.";
+    r.outcome="Find the specific point where customers are being lost.";
+    r.success="A named retention leak with a baseline and improvement target.";
+
+    if(/coach|team|staff|quality|delivery/.test(combined)){
+      r.assessment="Your answers suggest retention may be linked to coaching delivery or team consistency.";
+      r.change="The diagnosis moved from general retention to a likely delivery or team-consistency issue.";
+      r.changed=true;
+      r.action="Compare retention by coach and programme, then address the weakest delivery point before increasing acquisition.";
+      r.firstStep="Break retention down by programme and coach for the same period.";
+      r.outcome="Confirm whether one delivery area is responsible for a disproportionate share of customer loss.";
+      r.success="A named retention leak and a targeted improvement action.";
+    } else if(/price|cost|expensive|value/.test(combined)){
+      r.assessment="Your answers suggest price or perceived value may be contributing to customer loss.";
+      r.change="The diagnosis moved towards price or perceived-value sensitivity.";
+      r.changed=true;
+      r.action="Separate price sensitivity from programme quality before changing prices.";
+      r.firstStep="Review leaving reasons and renewal rates before and after any recent pricing changes.";
+      r.outcome="Understand whether customers are leaving because of price, value or another factor.";
+      r.success="A validated churn reason and one retention experiment.";
+    }
+  }
+
+  if(o.title.includes("Membership")){
+    r.assessment="Coaching is contributing to membership growth, but the strength of the opportunity depends on whether conversion is structured and measured.";
+    r.action="Measure the coaching-to-membership pathway and identify where suitable non-members are not converting.";
+    r.firstStep="List current non-member coaching participants and document the current membership-conversion process.";
+    r.outcome="Turn coaching into a measurable membership acquisition channel.";
+    r.success="A monthly coaching-to-membership conversion rate with an improvement target.";
+
+    if(/no pathway|no offer|not currently|don't track|do not track|no tracking|no invitation/.test(combined)){
+      r.assessment="The main opportunity is creating a structured conversion pathway from coaching into membership.";
+      r.change="Your answers show there is no consistent conversion process or measurement.";
+      r.changed=true;
+      r.action="Create a simple coaching-to-membership pathway and track conversion monthly.";
+      r.firstStep="Identify suitable non-member coaching participants and define when membership should be introduced.";
+      r.outcome="Increase the proportion of suitable coaching participants who become members.";
+      r.success="A measured baseline conversion rate and an agreed target.";
+    }
+  }
+
+  if(o.title.includes("Capacity")){
+    r.assessment="There is unused capacity, but it only has commercial value if it matches genuine customer demand.";
+    r.action="Identify exactly where unused capacity sits and test whether the timing and product fit real demand.";
+    r.firstStep="List the underused sessions and available court blocks by day and time.";
+    r.outcome="Grow utilisation without adding unnecessary cost or pressure to peak periods.";
+    r.success="Improved utilisation in one targeted block.";
+
+    if(/peak|evening|weekend|time/.test(combined)){
+      r.assessment="The issue is timing of capacity rather than total capacity.";
+      r.change="Your answers show spare capacity is concentrated away from peak-demand periods.";
+      r.changed=true;
+      r.action="Protect peak periods and build products for customers who can use the genuinely available off-peak capacity.";
+      r.firstStep="Match each underused block to realistic customer segments.";
+      r.outcome="Increase off-peak utilisation without worsening peak congestion.";
+      r.success="Higher utilisation in one off-peak block with no decline in peak customer experience.";
+    }
+  }
+
+  return r;
+}
+
+function showRefinedView(){
+  const o=currentOpportunities[currentOpportunityIndex];
+  if(!o) return;
+  const result=analyseFollowUpAnswers(o);
+
+  document.getElementById("whatChangedText").textContent=result.assessment;
+  document.getElementById("changeOnlyText").textContent=result.change;
+  document.getElementById("refinedRecommendation").textContent=result.action;
+  document.getElementById("detailNext").textContent=result.firstStep;
+
+  document.getElementById("whatChangedBox").classList.remove("hidden");
+  document.getElementById("refinedPlanBox").classList.remove("hidden");
+  document.querySelectorAll("#detailProgress .progressNode").forEach((node,i)=>node.classList.toggle("active",i===2));
+  document.getElementById("whatChangedBox").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function opportunityQuestions(o){
+  let q=[];
+  if(o.title.includes("Retention")) q=[
+    "Which programmes, venues or customer groups have the weakest retention?",
+    "At what point are customers leaving: early in the programme, at renewal, or when they should progress?",
+    "Do you know the main reasons customers give for leaving?"
+  ];
+  else if(o.title.includes("Membership")) q=[
+    "How many non-members currently participate in coaching?",
+    "Do they receive a clear invitation or pathway to become members?",
+    "Do you track which coaching participants later join the club?"
+  ];
+  else if(o.title.includes("Reactivation")) q=[
+    "How recent are the inactive contacts?",
+    "Can you segment them by venue, programme or reason for leaving?",
+    "What relevant reason could you give them to return now?"
+  ];
+  else if(o.title.includes("Capacity")) q=[
+    "Which specific sessions or time slots have the unused capacity?",
+    "Is the constraint demand, timetable, level, coach availability or awareness?",
+    "Are those spaces available at times customers actually want?"
+  ];
+  else if(o.title.includes("Site-to-Site")) q=[
+    "What is currently stopping you acting on this opportunity?",
+    "What additional information would make the decision clearer?"
+  ];
+  else q=[
+    "What is currently stopping you acting on this opportunity?",
+    "What additional information would make the decision clearer?"
+  ];
+  return q;
+}
+
+function openOpportunity(i){
+  const o=currentOpportunities[i];
+  if(!o){alert("This opportunity could not be opened. Please run the Opportunity Radar again.");return;}
+  currentOpportunityIndex=i;
+  document.getElementById("resultsStage").classList.add("hidden");
+  document.getElementById("detailStage").classList.remove("hidden");
+  document.getElementById("detailTitle").textContent=o.title;
+  document.getElementById("detailMetric").textContent=o.metric||"";
+  document.getElementById("detailWhy").textContent=o.why||"";
+  document.getElementById("detailEvidence").textContent=o.why||"";
+  document.getElementById("detailMeaning").textContent=opportunityMeaning(o);
+  document.getElementById("detailPrinciple").textContent=principleFor(o);
+  document.getElementById("detailNext").textContent=o.next||"";
+  document.getElementById("whatChangedBox").classList.add("hidden");
+  document.getElementById("refinedPlanBox").classList.add("hidden");
+
+  const c=document.getElementById("detailCalc");
+  if(o.calc){c.classList.remove("hidden");c.innerHTML="<strong>Illustrative calculation</strong><br>"+o.calc}
+  else{c.classList.add("hidden");c.innerHTML=""}
+
+  document.getElementById("detailQuestions").innerHTML=opportunityQuestions(o).map((q,n)=>`
+    <div style="margin:12px 0;padding:10px;border:1px solid #2e5267;border-radius:10px;background:#0b2233">
+      <label>${n+1}. ${q}</label>
+      <div class="reasonBox"><strong>Why we're asking:</strong> ${whyAskQuestion(q,o)}</div>
+      <textarea id="oppAnswer_${n}" placeholder="Speak or type your answer..."></textarea>
+      <div class="actions">
+        <button class="mic" data-target="oppAnswer_${n}" type="button">🎙 Speak</button>
+      </div>
+      <div id="oppAnswer_${n}Status" class="status">Speak or type the answer.</div>
+    </div>`).join("") + `
+    <div class="actions" style="margin-top:14px">
+      <button class="btn primary" onclick="showRefinedView()">Update recommendation from my answers</button>
+    </div>`;
+
+  document.querySelectorAll("#detailProgress .progressNode").forEach((n,idx)=>n.classList.toggle("active",idx===1));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openPlanFromOpportunity(o, source){
+  if(!o) return;
+  planSourceStage=source||"detail";
+  document.getElementById("resultsStage").classList.add("hidden");
+  const detail=document.getElementById("detailStage");
+  if(detail) detail.classList.add("hidden");
+  document.getElementById("dataStage").classList.add("hidden");
+  document.getElementById("roleStage").classList.add("hidden");
+  document.getElementById("planStage").classList.remove("hidden");
+
+  const refined=analyseFollowUpAnswers(o);
+
+  document.getElementById("planOpportunityTitle").textContent=o.title;
+  document.getElementById("planOpportunityWhy").textContent=o.why||"";
+  if(document.getElementById("planWhyMatters")) document.getElementById("planWhyMatters").textContent=refined.assessment;
+  if(document.getElementById("planFirstStepText")) document.getElementById("planFirstStepText").textContent=refined.firstStep;
+  if(document.getElementById("planExpectedOutcome")) document.getElementById("planExpectedOutcome").textContent=refined.outcome;
+  if(document.getElementById("planSuccessMeasure")) document.getElementById("planSuccessMeasure").textContent=refined.success;
+  document.getElementById("planFirstAction").value=refined.firstStep;
+
+  const answers=source==="detail" ? collectOpportunityAnswers() : [];
+  document.getElementById("planAnswers").innerHTML=answers.length
+    ? answers.map(a=>`<div class="answerBlock"><strong>${escapePlan(a.question)}</strong><br>${escapePlan(a.answer)}</div>`).join("")
+    : '<p class="muted">No additional opportunity questions were answered before adding this item. The plan is based on the original opportunity data.</p>';
+
+  const d=new Date(); d.setDate(d.getDate()+14);
+  document.getElementById("planTargetDate").value=d.toISOString().slice(0,10);
+  document.getElementById("savedPlanCard").classList.add("hidden");
+  planSaved=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+</body></html>
